@@ -18,15 +18,15 @@ is locked read-only.
 | Every jurisdiction and repo | [catalog.json](https://chihacknight.github.io/govbot/catalog.json) · [llms.txt](https://chihacknight.github.io/govbot/llms.txt) |
 | Where this copy came from | [PROVENANCE.md](PROVENANCE.md) |
 
+## Known gaps
+- Govbot's scrapes from December 2025 to June 2026 held this session's bills without their actions; the actions arrived with the July 2026 scrape, so every action's `first_seen` is July 2026 or later.
+
 ## Layout
 `country:us/state:sd/sessions/2026/bills/{bill id}/`
 - `metadata.json`: the bill (title, sponsors, actions, versions, sources)
 - `action_logs.jsonl`: one line per action. `first_seen` is the date of the first scrape that had it.
 - `vote_event_logs.jsonl`: one line per roll call. A vote can appear more than once; the last line per `id` is the current one.
 - `files/`: bill text (PDFs and web pages) and its extracted text, for the bills that have them
-
-## Known gaps
-- Govbot's scrapes from December 2025 to June 2026 held this session's bills without their actions; the actions arrived with the July 2026 scrape, so every action's `first_seen` is July 2026 or later.
 
 ## Licence
 Data: CC BY 4.0. Credit "Govbot (Chi Hack Night)".
